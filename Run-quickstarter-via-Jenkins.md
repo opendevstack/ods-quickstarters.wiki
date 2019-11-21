@@ -1,3 +1,10 @@
+Since the quickstarters in this repository are Jenkins-based, you can execute them without a provisioning app to experiment with them. Here is how (assuming your project is named foo):
+
+First, create the repository you want the quickstarter to fill in the `FOO` Bitbucket project, e.g. name the repository `bar`.
+
+If you want to trigger builds via webhook, go to "Settings > Webhooks" and enter hook as described in https://www.opendevstack.org/ods-documentation/ods-core/latest/jenkins/webhook-proxy.html#_adding_a_webhook_in_bitbucket.
+
+Then, create a pipeline for the quickstarter provisioning. Save the following in a file named `qs-pipeline.yml`:
 ```
 apiVersion: v1
 kind: Template
@@ -52,3 +59,5 @@ Then create this pipeline (replacing the params as required):
 ```
 c process -f qs-pipeline.yml -p PROJECT_ID=foo -p COMPONENT_ID=bar -p BITBUCKET_HOST=bitbucket.example.com -p QUICKSTARTER=be-java-springboot | oc create -n foo-cd -f -
 ```
+
+Go to Jenkins, and select the created pipeline. Click on "Build with Parameters" and start provisioning.
