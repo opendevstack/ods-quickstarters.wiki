@@ -61,3 +61,5 @@ c process -f qs-pipeline.yml -p PROJECT_ID=foo -p COMPONENT_ID=bar -p BITBUCKET_
 ```
 
 Go to Jenkins, and select the created pipeline. Click on "Build with Parameters" and start provisioning.
+
+**Note**: You can simply change to your custom branch by changing all occurences of `production` in the template to your branch.
