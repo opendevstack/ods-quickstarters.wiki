@@ -57,7 +57,7 @@ objects:
 
 Then create this pipeline (replacing the params as required):
 ```
-c process -f qs-pipeline.yml -p PROJECT_ID=foo -p COMPONENT_ID=bar -p BITBUCKET_HOST=bitbucket.example.com -p QUICKSTARTER=be-java-springboot | oc create -n foo-cd -f -
+oc process -f qs-pipeline.yml -p PROJECT_ID=foo -p COMPONENT_ID=bar -p BITBUCKET_HOST=bitbucket.example.com -p QUICKSTARTER=be-java-springboot | oc create -n foo-cd -f -
 ```
 
 Go to Jenkins, and select the created pipeline. Click on "Build with Parameters" and start provisioning.
