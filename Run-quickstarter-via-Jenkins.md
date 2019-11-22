@@ -2,7 +2,7 @@ Since the quickstarters in this repository are Jenkins-based, you can execute th
 
 First, create the repository you want the quickstarter to fill in the `FOO` Bitbucket project, e.g. name the repository `bar`.
 
-If you want to trigger builds via webhook, go to "Settings > Webhooks" and enter hook as described in https://www.opendevstack.org/ods-documentation/ods-core/latest/jenkins/webhook-proxy.html#_adding_a_webhook_in_bitbucket.
+If you want to trigger builds via webhook, go to "Settings > Webhooks" and enter hook as described in https://www.opendevstack.org/ods-documentation/ods-core/latest/jenkins/webhook-proxy.html#_adding_a_webhook_in_bitbucket. Add `?trigger_secret=ABC` to the end of the webhook proxy route.
 
 Then, create a pipeline for the quickstarter provisioning. Save the following in a file named `qs-pipeline.yml`:
 ```
