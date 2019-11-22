@@ -47,7 +47,7 @@ objects:
           - name: PACKAGE_NAME
             value: org.opendevstack.${COMPONENT_ID}
           - name: GIT_URL_HTTP
-            value: 'https://cd_user@${BITBUCKET_HOST}/${PROJECT_ID}/${COMPONENT_ID}.git'
+            value: 'https://cd_user@${BITBUCKET_HOST}/scm/${PROJECT_ID}/${COMPONENT_ID}.git'
           - name: GIT_URL_SSH
             value: ''
         jenkinsfilePath: ${QUICKSTARTER}/Jenkinsfile
