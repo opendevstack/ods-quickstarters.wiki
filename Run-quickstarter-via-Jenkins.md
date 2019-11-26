@@ -48,8 +48,10 @@ objects:
             value: org.opendevstack.${COMPONENT_ID}
           - name: GIT_URL_HTTP
             value: 'https://cd_user@${BITBUCKET_HOST}/scm/${PROJECT_ID}/${COMPONENT_ID}.git'
-          - name: GIT_URL_SSH
-            value: ''
+          - name: ODS_IMAGE_TAG
+            value: latest
+          - name: ODS_GIT_REF
+            value: production
         jenkinsfilePath: ${QUICKSTARTER}/Jenkinsfile
       type: JenkinsPipeline
     triggers: []
