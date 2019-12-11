@@ -21,11 +21,14 @@ parameters:
   value: production
 - name: ODS_IMAGE_TAG
   value: latest
+- name: PIPELINE_POSTFIX
+  from: '[a-z]{8}'
+  generate: expression
 objects:
 - apiVersion: v1
   kind: BuildConfig
   metadata:
-    name: ods-quickstarters-${QUICKSTARTER}-${ODS_GIT_REF}
+    name: ods-quickstarters-${QUICKSTARTER}-${PIPELINE_POSTFIX}
     namespace: ${PROJECT_ID}-cd
   spec:
     nodeSelector: {}
