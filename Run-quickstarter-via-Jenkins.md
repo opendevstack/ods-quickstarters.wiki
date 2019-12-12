@@ -55,7 +55,7 @@ objects:
           - name: PACKAGE_NAME
             value: org.opendevstack.${COMPONENT_ID}
           - name: GIT_URL_HTTP
-            value: '${BITBUCKET_URL}/scm/${PROJECT_ID}/${COMPONENT_ID}.git'
+            value: ${BITBUCKET_URL}/scm/${PROJECT_ID}/${COMPONENT_ID}.git
           - name: ODS_IMAGE_TAG
             value: ${ODS_IMAGE_TAG}
           - name: ODS_GIT_REF
