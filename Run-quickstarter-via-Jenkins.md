@@ -13,7 +13,7 @@ parameters:
   required: true
 - name: COMPONENT_ID
   required: true
-- name: BITBUCKET_HOST
+- name: BITBUCKET_URL
   required: true
 - name: QUICKSTARTER
   required: true
@@ -41,8 +41,7 @@ objects:
     source:
       git:
         ref: ${ODS_GIT_REF_QUICKSTARTER}
-        uri: >-
-          https://cd_user@${BITBUCKET_HOST}/scm/opendevstack/ods-quickstarters.git
+        uri: ${BITBUCKET_URL}/scm/opendevstack/ods-quickstarters.git
       sourceSecret:
         name: cd-user-with-password
       type: Git
@@ -56,7 +55,7 @@ objects:
           - name: PACKAGE_NAME
             value: org.opendevstack.${COMPONENT_ID}
           - name: GIT_URL_HTTP
-            value: 'https://cd_user@${BITBUCKET_HOST}/scm/${PROJECT_ID}/${COMPONENT_ID}.git'
+            value: '${BITBUCKET_URL}/scm/${PROJECT_ID}/${COMPONENT_ID}.git'
           - name: ODS_IMAGE_TAG
             value: ${ODS_IMAGE_TAG}
           - name: ODS_GIT_REF
@@ -71,7 +70,7 @@ Then create this pipeline (replacing the params as required):
 oc process -f qs-pipeline.yml \
   -p PROJECT_ID=foo \
   -p COMPONENT_ID=bar \
-  -p BITBUCKET_HOST=bitbucket.example.com \
+  -p BITBUCKET_URL=https://bitbucket.example.com \
   -p QUICKSTARTER=be-java-springboot \
   | oc create -n foo-cd -f -
 ```
@@ -81,7 +80,7 @@ If you want to customise which quickstarter branch, shared library branch and sl
 oc process -f qs-pipeline.yml \
   -p PROJECT_ID=foo \
   -p COMPONENT_ID=bar \
-  -p BITBUCKET_HOST=bitbucket.example.com \
+  -p BITBUCKET_URL=https://bitbucket.example.com \
   -p QUICKSTARTER=be-java-springboot \
   -p ODS_IMAGE_TAG=my-tag \
   -p ODS_GIT_REF_QUICKSTARTER=my-quickstarter-branch \
