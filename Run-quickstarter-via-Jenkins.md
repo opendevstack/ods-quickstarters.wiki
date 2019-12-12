@@ -17,7 +17,9 @@ parameters:
   required: true
 - name: QUICKSTARTER
   required: true
-- name: ODS_GIT_REF
+- name: ODS_GIT_REF_SHARED_LIBRARY
+  value: production
+- name: ODS_GIT_REF_QUICKSTARTER
   value: production
 - name: ODS_IMAGE_TAG
   value: latest
@@ -38,7 +40,7 @@ objects:
     runPolicy: Serial
     source:
       git:
-        ref: ${ODS_GIT_REF}
+        ref: ${ODS_GIT_REF_QUICKSTARTER}
         uri: >-
           https://cd_user@${BITBUCKET_HOST}/scm/opendevstack/ods-quickstarters.git
       sourceSecret:
@@ -58,7 +60,7 @@ objects:
           - name: ODS_IMAGE_TAG
             value: ${ODS_IMAGE_TAG}
           - name: ODS_GIT_REF
-            value: ${ODS_GIT_REF}
+            value: ${ODS_GIT_REF_SHARED_LIBRARY}
         jenkinsfilePath: ${QUICKSTARTER}/Jenkinsfile
       type: JenkinsPipeline
     triggers: []
