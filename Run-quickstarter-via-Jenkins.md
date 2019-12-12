@@ -84,7 +84,8 @@ oc process -f qs-pipeline.yml \
   -p BITBUCKET_HOST=bitbucket.example.com \
   -p QUICKSTARTER=be-java-springboot \
   -p ODS_IMAGE_TAG=my-tag \
-  -p ODS_GIT_REF=my-branch \
+  -p ODS_GIT_REF_QUICKSTARTER=my-quickstarter-branch \
+  -p ODS_GIT_REF_SHARED_LIBRARY=my-shared-library-branch \
   | oc create -n foo-cd -f -
 ```
 
