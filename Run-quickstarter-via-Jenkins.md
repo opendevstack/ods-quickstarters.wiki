@@ -76,7 +76,7 @@ oc process -f qs-pipeline.yml \
   | oc create -n foo-cd -f -
 ```
 
-If you want to customise which branch and slave image is used:
+If you want to customise which quickstarter branch, shared library branch and slave image tag is used:
 ```
 oc process -f qs-pipeline.yml \
   -p PROJECT_ID=foo \
